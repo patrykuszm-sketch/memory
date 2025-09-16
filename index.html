@@ -3,193 +3,52 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Memory – gra pamięciowa</title>
-  <meta name="description" content="Lekka gra Memory – single‑file, gotowa do publikacji na GitHub Pages." />
+  <title>Memory – gra pamięciowa ze zdjęciami</title>
   <style>
-    :root{
-      --bg: #0b1020;
-      --card: #131a33;
-      --accent: #7c9cff;
-      --text: #eaf0ff;
-      --muted: #a9b4d0;
-      --success: #35c39a;
-      --danger: #ff6b6b;
-      --shadow: 0 10px 30px rgba(0,0,0,.35);
-      --radius: 16px;
-    }
-    *{box-sizing:border-box}
-    html,body{height:100%}
-    body{
-      margin:0; font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Arial, "Apple Color Emoji", "Segoe UI Emoji";
-      color:var(--text); background: radial-gradient(1200px 800px at 10% 10%, #121b38 0%, #0b1020 40%, #090e1b 100%);
-      display:flex; flex-direction:column; gap:16px;
-    }
-    header{
-      display:flex; align-items:center; justify-content:space-between; gap:12px; padding:20px clamp(16px,3vw,32px);
-    }
-    .brand{display:flex; align-items:center; gap:12px; font-weight:700; letter-spacing:.3px}
-    .brand svg{width:28px; height:28px}
-    .controls{display:flex; flex-wrap:wrap; gap:10px; align-items:center}
-    .chip{background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.08); border-radius:999px; padding:8px 12px; display:flex; gap:8px; align-items:center}
-    .chip label{color:var(--muted); font-size:14px}
-    select, button{
-      background:var(--card); color:var(--text); border:1px solid rgba(255,255,255,.12); border-radius:999px; padding:9px 12px; font-size:14px;
-    }
-    button{
-      cursor:pointer; transition: transform .06s ease, box-shadow .2s ease, background .2s ease; box-shadow: var(--shadow);
-      border-radius: 12px;
-    }
-    button:hover{transform: translateY(-1px)}
-    button:active{transform: translateY(0)}
-    .btn-accent{background: linear-gradient(180deg, #7c9cff, #657dff); border-color: transparent}
-
-    main{display:grid; grid-template-columns: 1fr; gap:16px; padding:0 clamp(16px,3vw,32px) 32px}
-    .stats{display:flex; gap:10px; flex-wrap:wrap}
-    .stat{background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.08); padding:10px 12px; border-radius:12px; font-variant-numeric: tabular-nums}
-
-    #grid{
-      --cols: 4;
-      display:grid; gap:12px; grid-template-columns: repeat(var(--cols), minmax(0,1fr));
-      align-content:start;
-    }
-
-    .card{
-      aspect-ratio: 3/4; border-radius: var(--radius); position:relative; transform-style:preserve-3d; transition: transform .4s ease;
-      box-shadow: var(--shadow); outline: none;
-    }
-    .card:not(.matched){cursor:pointer}
-    .card-inner{
-      position:absolute; inset:0; border-radius:inherit; overflow:hidden;
-    }
-    .face, .back{
-      position:absolute; inset:0; display:grid; place-items:center; font-size: clamp(24px, 6vw, 44px); border-radius:inherit;
-      backface-visibility:hidden; -webkit-backface-visibility:hidden;
-    }
-    .back{background: linear-gradient(160deg, #1a2142, #0f1530); border:1px solid rgba(255,255,255,.1)}
-    .back::after{
-      content:""; position:absolute; inset:0; background: radial-gradient(300px 200px at 20% 15%, rgba(255,255,255,.08), transparent 60%);
-    }
-    .face{
-      background: radial-gradient(600px 400px at 70% 20%, rgba(124,156,255,.15), transparent 60%),
-                  linear-gradient(160deg, #121a3a, #0f142c);
-      border:1px solid rgba(124,156,255,.35);
-      transform: rotateY(180deg);
-    }
-    .card.flipped{transform: rotateY(180deg)}
-    .card.matched .face{background: linear-gradient(160deg, #112b29, #0e1f20); border-color: rgba(53,195,154,.6)}
-    .card.matched{pointer-events:none; animation: pop .35s ease}
-    @keyframes pop{from{transform:rotateY(180deg) scale(.96)} to{transform:rotateY(180deg) scale(1)}}
-
-    .screen-reader-only{position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0}
-
-    dialog.modal{border: none; border-radius: 20px; padding: 0; background: var(--card); color: var(--text); box-shadow: var(--shadow)}
-    .modal section{padding: 20px clamp(16px,4vw,28px)}
-    .modal h2{margin:0 0 6px; font-size: 22px}
-    .modal p{margin:8px 0; color: var(--muted)}
-    .modal footer{display:flex; justify-content:flex-end; gap:10px; padding: 16px clamp(16px,4vw,28px) 24px}
-
-    footer.app-footer{margin-top:auto; padding:12px; text-align:center; color:var(--muted); font-size:13px}
-
-    /* Responsive columns guided by pair count */
-    @media (min-width: 520px){ #grid{ --cols: 6 } }
-    @media (min-width: 880px){ #grid{ --cols: 8 } }
+    body { font-family: sans-serif; background: #0b1020; color: #fff; margin: 0; display: flex; flex-direction: column; align-items: center; }
+    h1 { margin: 20px; }
+    #grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px,1fr)); gap: 10px; max-width: 800px; width: 100%; }
+    .card { position: relative; aspect-ratio: 3/4; cursor: pointer; perspective: 600px; }
+    .card-inner { position: absolute; inset: 0; transition: transform 0.6s; transform-style: preserve-3d; }
+    .card.flipped .card-inner { transform: rotateY(180deg); }
+    .face, .back { position: absolute; inset: 0; display: flex; justify-content: center; align-items: center; backface-visibility: hidden; border-radius: 10px; overflow: hidden; }
+    .back { background: #1a2142; font-size: 40px; }
+    .face { background: #000; transform: rotateY(180deg); }
+    .face img { width: 100%; height: 100%; object-fit: cover; }
+    #stats { margin: 20px; }
   </style>
 </head>
 <body>
-  <a class="screen-reader-only" href="#grid">Przejdź do gry</a>
-  <header>
-    <div class="brand" aria-label="Memory – gra pamięciowa">
-      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 2l2.39 4.84 5.34.78-3.86 3.76.91 5.32L12 14.77 6.22 16.7l.91-5.32L3.27 7.62l5.34-.78L12 2z" stroke="currentColor" stroke-width="1.5"/></svg>
-      <span>Memory</span>
-    </div>
-    <div class="controls" role="group" aria-label="Sterowanie grą">
-      <div class="chip">
-        <label for="difficulty">Poziom:</label>
-        <select id="difficulty" aria-label="Wybierz poziom trudności">
-          <option value="easy">Łatwy (8 par)</option>
-          <option value="medium" selected>Średni (12 par)</option>
-          <option value="hard">Trudny (18 par)</option>
-        </select>
-      </div>
-      <button id="newGame" class="btn-accent" aria-label="Nowa gra">Nowa gra</button>
-    </div>
-  </header>
-
-  <main>
-    <div class="stats" role="status" aria-live="polite">
-      <div class="stat">⏱️ Czas: <span id="time">00:00</span></div>
-      <div class="stat">🃏 Ruchy: <span id="moves">0</span></div>
-      <div class="stat">🏆 Najlepszy czas: <span id="best">–</span></div>
-    </div>
-
-    <section id="grid" aria-label="Plansza z kartami" tabindex="-1"></section>
-  </main>
-
-  <dialog id="finishModal" class="modal">
-    <section>
-      <h2>Świetnie! 🎉</h2>
-      <p>Ukończyłeś grę w <strong><span id="finalTime">00:00</span></strong> z liczbą <strong><span id="finalMoves">0</span></strong> ruchów.</p>
-      <p id="bestInfo" hidden>Nowy rekord! 🥇</p>
-    </section>
-    <footer>
-      <button id="closeModal">Zamknij</button>
-      <button id="playAgain" class="btn-accent">Zagraj ponownie</button>
-    </footer>
-  </dialog>
-
-  <footer class="app-footer">Zaprojektowano jako single‑file. Wystarczy wrzucić <code>index.html</code> do repozytorium GitHub Pages.</footer>
+  <h1>Memory – zdjęcia</h1>
+  <div id="stats">Ruchy: <span id="moves">0</span></div>
+  <div id="grid"></div>
 
   <script>
-    // ------- Konfiguracja gry -------
-    const EMOJI_SET = [
-      "🐶","🐱","🦊","🐻","🐼","🐸","🦄","🐵","🦁","🐯","🐨","🐷",
-      "🐔","🐣","🐙","🦋","🐞","🐢","🐠","🐳","🦈","🦕","🦖","🌸",
-      "🍀","🍎","🍉","🍋","🍇","🍓","🥝","🥥","🍪","🍩","🍫","🍰",
-      "⚽","🏀","🏈","🎾","🎮","🎲","🎯","🚗","✈️","🚀","🧩","🧠"
+    const IMAGE_SET = [
+      "https://cdn.pixabay.com/photo/2017/02/20/18/03/cat-2083492_1280.jpg",
+      "https://cdn.pixabay.com/photo/2016/02/19/11/19/dog-1209621_1280.jpg",
+      "https://cdn.pixabay.com/photo/2017/01/20/00/30/fox-1995677_1280.jpg",
+      "https://cdn.pixabay.com/photo/2016/11/29/03/53/bear-1867286_1280.jpg",
+      "https://cdn.pixabay.com/photo/2014/04/03/11/47/panda-312379_1280.png",
+      "https://cdn.pixabay.com/photo/2017/06/20/19/22/frog-2425078_1280.jpg",
+      "https://cdn.pixabay.com/photo/2014/12/16/22/25/lion-570972_1280.jpg",
+      "https://cdn.pixabay.com/photo/2017/01/20/00/30/tiger-1995678_1280.jpg",
+      "https://cdn.pixabay.com/photo/2017/09/25/13/12/monkey-2789613_1280.jpg",
+      "https://cdn.pixabay.com/photo/2016/11/29/01/07/elephant-1867285_1280.jpg",
+      "https://cdn.pixabay.com/photo/2017/09/07/08/56/giraffe-2720547_1280.jpg",
+      "https://cdn.pixabay.com/photo/2016/11/29/09/32/koala-1867331_1280.jpg"
     ];
 
-    const DIFFICULTY = {
-      easy: 8,
-      medium: 12,
-      hard: 18
-    };
-
-    // ------- Elementy UI -------
     const grid = document.getElementById('grid');
-    const timeEl = document.getElementById('time');
     const movesEl = document.getElementById('moves');
-    const bestEl = document.getElementById('best');
-    const diffEl = document.getElementById('difficulty');
-    const newGameBtn = document.getElementById('newGame');
 
-    const modal = document.getElementById('finishModal');
-    const finalTimeEl = document.getElementById('finalTime');
-    const finalMovesEl = document.getElementById('finalMoves');
-    const bestInfoEl = document.getElementById('bestInfo');
-    const closeModalBtn = document.getElementById('closeModal');
-    const playAgainBtn = document.getElementById('playAgain');
-
-    // ------- Stan gry -------
-    let pairCount = DIFFICULTY[diffEl.value];
     let deck = [];
     let flipped = [];
-    let matched = 0;
     let moves = 0;
-    let timer = null;
-    let seconds = 0;
-    let started = false;
-
-    const keyBest = (d) => `best_${d}`;
-
-    function pad(n){return n.toString().padStart(2,'0')}
-    function formatTime(s){
-      const m = Math.floor(s / 60);
-      const r = s % 60;
-      return `${pad(m)}:${pad(r)}`;
-    }
+    let matched = 0;
 
     function shuffle(arr){
-      for(let i=arr.length-1; i>0; i--){
+      for(let i=arr.length-1;i>0;i--){
         const j = Math.floor(Math.random()*(i+1));
         [arr[i],arr[j]] = [arr[j],arr[i]];
       }
@@ -197,118 +56,56 @@
     }
 
     function buildDeck(){
-      const pick = shuffle([...EMOJI_SET]).slice(0, pairCount);
-      deck = shuffle([...pick, ...pick]).map((symbol, idx) => ({ id: idx+1, symbol, matched:false }));
+      const pick = shuffle([...IMAGE_SET]).slice(0, 8);
+      deck = shuffle([...pick, ...pick]).map((url, i) => ({id:i+1, url, matched:false}));
     }
 
     function renderGrid(){
       grid.innerHTML = '';
-      const frag = document.createDocumentFragment();
       deck.forEach((card, idx) => {
-        const btn = document.createElement('button');
-        btn.className = 'card';
-        btn.setAttribute('data-id', card.id);
-        btn.setAttribute('aria-label', 'Karta zakryta');
-        btn.setAttribute('aria-pressed', 'false');
-        btn.tabIndex = 0;
-        btn.innerHTML = `
+        const div = document.createElement('div');
+        div.className = 'card';
+        div.innerHTML = `
           <div class="card-inner">
-            <div class="back" aria-hidden="true">🧩</div>
-            <div class="face" aria-hidden="true">${card.symbol}</div>
+            <div class="back">🃏</div>
+            <div class="face"><img src="${card.url}" alt="obrazek"/></div>
           </div>`;
-        btn.addEventListener('click', () => flipCard(btn, idx));
-        btn.addEventListener('keydown', (e) => {
-          if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); flipCard(btn, idx); }
-          const cols = parseInt(getComputedStyle(grid).getPropertyValue('--cols')) || 4;
-          let focusIdx = idx;
-          if(e.key === 'ArrowRight') focusIdx = (idx + 1) % deck.length;
-          else if(e.key === 'ArrowLeft') focusIdx = (idx - 1 + deck.length) % deck.length;
-          else if(e.key === 'ArrowDown') focusIdx = (idx + cols) % deck.length;
-          else if(e.key === 'ArrowUp') focusIdx = (idx - cols + deck.length) % deck.length;
-          if(focusIdx !== idx){ grid.children[focusIdx]?.focus(); }
-        });
-        frag.appendChild(btn);
+        div.addEventListener('click', () => flipCard(div, card, idx));
+        grid.appendChild(div);
       });
-      grid.appendChild(frag);
     }
 
-    function startTimer(){
-      if(started) return; started = true;
-      timer = setInterval(() => { seconds++; timeEl.textContent = formatTime(seconds); }, 1000);
-    }
+    function flipCard(div, card, idx){
+      if(card.matched || div.classList.contains('flipped')) return;
+      if(flipped.length === 2) return;
 
-    function stopTimer(){ clearInterval(timer); timer=null; started=false; }
+      div.classList.add('flipped');
+      flipped.push({div, card, idx});
 
-    function resetStats(){
-      matched = 0; moves = 0; seconds = 0; started = false; flipped = [];
-      timeEl.textContent = '00:00'; movesEl.textContent = '0';
-      const best = localStorage.getItem(keyBest(diffEl.value));
-      bestEl.textContent = best ? formatTime(+best) : '–';
-    }
-
-    function flipCard(btn, idx){
-      const card = deck[idx];
-      if(card.matched) return;
-      if(btn.classList.contains('flipped')) return;
-      if(flipped.length === 2) return; // blokada podczas animacji
-
-      startTimer();
-      btn.classList.add('flipped');
-      btn.setAttribute('aria-pressed','true');
-      btn.setAttribute('aria-label', `Karta: ${card.symbol}`);
-      flipped.push({btn, card, idx});
-
-      if(flipped.length === 2){
+      if(flipped.length===2){
         moves++; movesEl.textContent = moves;
         const [a,b] = flipped;
-        const isMatch = a.card.symbol === b.card.symbol;
-        setTimeout(() => {
-          if(isMatch){
-            a.btn.classList.add('matched'); b.btn.classList.add('matched');
-            a.card.matched = b.card.matched = true; matched++;
-            if(matched === pairCount){ endGame(); }
-          } else {
-            a.btn.classList.remove('flipped'); b.btn.classList.remove('flipped');
-            a.btn.setAttribute('aria-pressed','false'); a.btn.setAttribute('aria-label','Karta zakryta');
-            b.btn.setAttribute('aria-pressed','false'); b.btn.setAttribute('aria-label','Karta zakryta');
-          }
+        if(a.card.url===b.card.url){
+          a.card.matched = b.card.matched = true;
+          matched++;
           flipped = [];
-        }, 650);
+          if(matched===deck.length/2) setTimeout(()=>alert(`Brawo! Gra ukończona w ${moves} ruchach.`),300);
+        } else {
+          setTimeout(()=>{
+            a.div.classList.remove('flipped');
+            b.div.classList.remove('flipped');
+            flipped=[];
+          }, 800);
+        }
       }
     }
 
-    function endGame(){
-      stopTimer();
-      finalTimeEl.textContent = formatTime(seconds);
-      finalMovesEl.textContent = moves;
-      const key = keyBest(diffEl.value);
-      const bestPrev = localStorage.getItem(key);
-      const isRecord = !bestPrev || seconds < +bestPrev;
-      if(isRecord){ localStorage.setItem(key, seconds); }
-      bestInfoEl.hidden = !isRecord;
-      bestEl.textContent = formatTime(+localStorage.getItem(key));
-
-      // Bezpieczne otwieranie dialogu
-      if(typeof modal.showModal === 'function') modal.showModal();
-      else alert(`Brawo! Czas: ${formatTime(seconds)}, ruchy: ${moves}`);
-    }
-
     function newGame(){
-      pairCount = DIFFICULTY[diffEl.value];
-      stopTimer();
-      resetStats();
+      moves=0; matched=0; movesEl.textContent=0; flipped=[];
       buildDeck();
       renderGrid();
-      grid.focus();
     }
 
-    newGameBtn.addEventListener('click', newGame);
-    diffEl.addEventListener('change', newGame);
-
-    closeModalBtn.addEventListener('click', () => { modal.close(); });
-    playAgainBtn.addEventListener('click', () => { modal.close(); newGame(); });
-
-    // Inicjalizacja
     newGame();
   </script>
 </body>
